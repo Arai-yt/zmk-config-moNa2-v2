@@ -1,6 +1,7 @@
 #include "mona2.dtsi"
 #include <input/processors.dtsi>
 #include <zephyr/dt-bindings/input/input-event-codes.h>
+#include <scroll-snap.dtsi>
 
 
 &default_transform {
@@ -75,18 +76,31 @@
         axis = <0>;
         layer = <6>;
         scale = <1>;
-        scale-div = <18>;
+        scale-div = <16>;
         start = <6>;
-        move = <15>;
+        move = <12>;
         min-events = <3>;
         decel-samples = <2>;
-        decay-fast = <985>;
-        decay-slow = <985>;
-        decay-tail = <985>;
-        friction = <35>;
-        stop = <2>;
+        decay-fast = <992>;
+        decay-slow = <992>;
+        decay-tail = <992>;
+        friction = <25>;
+        stop = <3>;
         tick = <8>;
+        gesture-timeout = <80>;
+        exact-magnitude;
     };
+};
+
+&zip_scroll_snap {
+    x-threshold = <1 1>;
+    y-threshold = <1 1>;
+    xy-threshold = <0 0>;
+    require-n-samples = <4>;
+    immediate-snap-threshold = <12>;
+    lock-duration-ms = <0>;
+    lock-for-next-n-events = <4>;
+    idle-reset-timeout-ms = <100>;
 };
 
 // Overrides for the input listener node
@@ -100,8 +114,9 @@
         input-processors =
             <&zip_xy_to_scroll_mapper>,
             <&zip_scroll_transform INPUT_TRANSFORM_X_INVERT>,
+            <&zip_scroll_snap>,
             <&scroll_inertia>,
-            <&zip_scroll_scaler 1 18>;
+            <&zip_scroll_scaler 1 16>;
     };
 
     scroller {

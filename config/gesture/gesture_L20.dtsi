@@ -4,11 +4,11 @@
         #input-processor-cells = <0>;
         enable-eager-mode;
         always-active;
-        stroke-size = <3>;
+        stroke-size = <5>;
         movement-threshold = <1>;
         idle-timeout-ms = <100>;
         partial-gesture-timeout-ms = <150>;
-        gesture-cooldown-ms = <35>;
+        gesture-cooldown-ms = <50>;
 
         volume_up { pattern = <GESTURE_UP>; tap-ms = <15>; bindings = <&kp LA(LS(C_VOL_UP))>; };
         volume_down { pattern = <GESTURE_DOWN>; tap-ms = <15>; bindings = <&kp LA(LS(C_VOL_DN))>; };
@@ -21,11 +21,11 @@
         #input-processor-cells = <0>;
         enable-eager-mode;
         always-active;
-        stroke-size = <5>;
+        stroke-size = <7>;
         movement-threshold = <1>;
         idle-timeout-ms = <100>;
         partial-gesture-timeout-ms = <150>;
-        gesture-cooldown-ms = <40>;
+        gesture-cooldown-ms = <55>;
 
         volume_up { pattern = <GESTURE_UP>; tap-ms = <15>; bindings = <&kp C_VOL_UP>; };
         volume_down { pattern = <GESTURE_DOWN>; tap-ms = <15>; bindings = <&kp C_VOL_DN>; };

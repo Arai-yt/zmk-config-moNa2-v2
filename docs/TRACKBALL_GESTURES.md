@@ -104,7 +104,7 @@ Keyboard > Keyboard Shortcuts > Mission Control.
 | --- | --- |
 | Move trackball | Normal pointer; automatically activates layer 5 after idle |
 | Hold Tab | Manually activate mouse layer 5 |
-| Hold J+K | Scroll (layer 6; free 2D scrolling with `scroll_inertia` `axis = 0` and 1/18 scaling for short- and long-flick deceleration) |
+| Hold J+K | Scroll (layer 6; `zip_scroll_snap` symmetric axis snapping for quick mid-hold V↔H switching, `scroll_inertia` `axis = 0` with decay 992, friction 25, stop 3, and 1/16 scaling) |
 | Hold LANG1 | Alternate scrolling (layer 3) |
 | Hold Space | Precision pointer (layer 2, 1/3 sensitivity) |
 
@@ -127,8 +127,8 @@ Automatic activation uses a 400 ms idle requirement and 10 s timeout, and exitin
 
 The five navigation/window gesture groups use eager mode, stroke size 15, movement threshold 6,
 100 ms idle timeout and 500 ms cooldown. The Media gesture group (layer 20) uses eager mode with
-stroke size 3, movement threshold 1, 100 ms idle timeout, 150 ms partial-gesture timeout,
-and 35 ms cooldown (15 ms tap) on macOS (stroke size 5, 40 ms cooldown on Windows)
+stroke size 5, movement threshold 1, 100 ms idle timeout, 150 ms partial-gesture timeout,
+and 50 ms cooldown (15 ms tap) on macOS (stroke size 7, 55 ms cooldown on Windows)
 for responsive continuous stepping while rolling volume or brightness. Cursor movement is suppressed
 during a gesture. Windows conditional layers are evaluated before Mac
 gesture layers in the ZMK input listener, and gestures take priority over
