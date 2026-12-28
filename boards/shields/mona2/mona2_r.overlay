@@ -68,7 +68,29 @@
     require-prior-idle-ms = <400>;  // 好きなmsに調整（例: 300ms）
 };
 
+&zephyr_udc0 {
+    mona2_tune_uart: cdc_acm_uart_mona2 {
+        compatible = "zephyr,cdc-acm-uart";
+    };
+};
+
 / {
+    zip_mona2_scaler: zip_mona2_scaler {
+        compatible = "zmk,input-processor-mona2-scaler";
+        #input-processor-cells = <1>;
+        type = <INPUT_EV_REL>;
+        codes = <INPUT_REL_X INPUT_REL_Y>;
+        track-remainders;
+    };
+
+    zip_mona2_scroll_scaler: zip_mona2_scroll_scaler {
+        compatible = "zmk,input-processor-mona2-scaler";
+        #input-processor-cells = <1>;
+        type = <INPUT_EV_REL>;
+        codes = <INPUT_REL_WHEEL INPUT_REL_HWHEEL>;
+        track-remainders;
+    };
+
     scroll_inertia: scroll_inertia {
         compatible = "zmk,input-processor-scroll-inertia";
         status = "okay";
@@ -108,7 +130,83 @@
     status = "okay";
     device = <&trackball_central>;
 
-    input-processors = <&zip_temp_layer 5 10000>; 
+    input-processors = <&zip_mona2_scaler 0 &zip_temp_layer 5 10000>; 
+
+    gest_switcher_cmd {
+        input-processors = <&zip_mona2_scaler 5 &zip_mouse_gesture_switcher_cmd &zip_xy_scaler 0 1>;
+    };
+
+    gest_switcher_ctrl {
+        input-processors = <&zip_mona2_scaler 5 &zip_mouse_gesture_switcher_ctrl &zip_xy_scaler 0 1>;
+    };
+
+    gest_win_on_l7 {
+        input-processors = <&zip_mona2_scaler 5 &zip_mouse_gesture_win &zip_xy_scaler 0 1>;
+    };
+
+    gest_win_on_l8 {
+        input-processors = <&zip_mona2_scaler 5 &zip_mouse_gesture_l8_win &zip_xy_scaler 0 1>;
+    };
+
+    gest_win_on_l9 {
+        input-processors = <&zip_mona2_scaler 5 &zip_mouse_gesture_l9_win &zip_xy_scaler 0 1>;
+    };
+
+    gest_win_on_l12 {
+        input-processors = <&zip_mona2_scaler 5 &zip_mouse_gesture_l12_win &zip_xy_scaler 0 1>;
+    };
+
+    gest_win_on_l13 {
+        input-processors = <&zip_mona2_scaler 5 &zip_mouse_gesture_l13_win &zip_xy_scaler 0 1>;
+    };
+
+    gest_win_on_l20 {
+        input-processors = <&zip_mona2_scaler 4 &zip_mouse_gesture_l20_win &zip_xy_scaler 0 1>;
+    };
+
+    gest_win_on_l22 {
+        input-processors = <&zip_mona2_scaler 5 &zip_mouse_gesture_l22_win &zip_xy_scaler 0 1>;
+    };
+
+    gest_win_switcher {
+        input-processors = <&zip_mona2_scaler 5 &zip_mouse_gesture_switcher_win &zip_xy_scaler 0 1>;
+    };
+
+    gest_on_l7 {
+        input-processors = <&zip_mona2_scaler 5 &zip_mouse_gesture &zip_xy_scaler 0 1>;
+    };
+
+    gest_on_l8 {
+        input-processors = <&zip_mona2_scaler 5 &zip_mouse_gesture_l8 &zip_xy_scaler 0 1>;
+    };
+
+    gest_on_l9 {
+        input-processors = <&zip_mona2_scaler 5 &zip_mouse_gesture_l9 &zip_xy_scaler 0 1>;
+    };
+
+    gest_on_l12 {
+        input-processors = <&zip_mona2_scaler 5 &zip_mouse_gesture_l12 &zip_xy_scaler 0 1>;
+    };
+
+    gest_on_l13 {
+        input-processors = <&zip_mona2_scaler 5 &zip_mouse_gesture_l13 &zip_xy_scaler 0 1>;
+    };
+
+    gest_on_l20 {
+        input-processors = <&zip_mona2_scaler 4 &zip_mouse_gesture_l20 &zip_xy_scaler 0 1>;
+    };
+
+    gest_on_l22 {
+        input-processors = <&zip_mona2_scaler 5 &zip_mouse_gesture_l22 &zip_xy_scaler 0 1>;
+    };
+
+    gest_switcher {
+        input-processors = <&zip_mona2_scaler 5 &zip_mouse_gesture_switcher &zip_xy_scaler 0 1>;
+    };
+
+    dpi_low_on_l2 {
+        input-processors = <&zip_mona2_scaler 3>;
+    };
 
     scroll_on_l6 {
         input-processors =
@@ -116,7 +214,7 @@
             <&zip_scroll_transform INPUT_TRANSFORM_X_INVERT>,
             <&zip_scroll_snap>,
             <&scroll_inertia>,
-            <&zip_scroll_scaler 1 16>;
+            <&zip_mona2_scroll_scaler 1>;
     };
 
     scroller {
@@ -125,7 +223,7 @@
             // <&zip_xy_transform INPUT_TRANSFORM_XY_SWAP>,        //X軸とY軸の入れ替え
             <&zip_xy_to_scroll_mapper>,                         //スクロールモードに変更
             <&zip_scroll_transform INPUT_TRANSFORM_X_INVERT>,   //スクロールのX軸反転
-            <&zip_scroll_scaler 1 12>;                          //スクロール量を1/12倍
+            <&zip_mona2_scroll_scaler 2>;                       //スクロール量を1/12倍
     };
 
 };

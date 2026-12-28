@@ -1,0 +1,7 @@
+config MONA2_LIVE_TRACKBALL
+    bool "moNa2 USB-C live trackball sensitivity tuning"
+    default n
+    depends on ZMK_POINTING
+    help
+      Enables runtime-tunable trackball speed profiles over a dedicated USB CDC-ACM
+      port with persistent Zephyr NVS settings storage.

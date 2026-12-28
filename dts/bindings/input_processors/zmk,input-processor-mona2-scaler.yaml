@@ -1,0 +1,21 @@
+description: Runtime-tunable moNa2 trackball scaler input processor
+
+compatible: "zmk,input-processor-mona2-scaler"
+
+include: base.yaml
+
+properties:
+  "#input-processor-cells":
+    type: int
+    const: 1
+  type:
+    type: int
+    default: 2
+  codes:
+    type: array
+    default: [0, 1]
+  track-remainders:
+    type: boolean
+
+input-processor-cells:
+  - param1
