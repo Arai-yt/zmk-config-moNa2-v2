@@ -99,14 +99,14 @@
         layer = <6>;
         scale = <1>;
         scale-div = <16>;
-        start = <6>;
-        move = <12>;
-        min-events = <3>;
+        start = <4>;
+        move = <8>;
+        min-events = <2>;
         decel-samples = <2>;
-        decay-fast = <992>;
-        decay-slow = <992>;
-        decay-tail = <992>;
-        friction = <25>;
+        decay-fast = <975>;
+        decay-slow = <965>;
+        decay-tail = <950>;
+        friction = <35>;
         stop = <3>;
         tick = <8>;
         gesture-timeout = <80>;
@@ -118,10 +118,10 @@
     x-threshold = <1 1>;
     y-threshold = <1 1>;
     xy-threshold = <0 0>;
-    require-n-samples = <4>;
-    immediate-snap-threshold = <12>;
+    require-n-samples = <2>;
+    immediate-snap-threshold = <6>;
     lock-duration-ms = <0>;
-    lock-for-next-n-events = <4>;
+    lock-for-next-n-events = <2>;
     idle-reset-timeout-ms = <100>;
 };
 
