@@ -93,7 +93,7 @@
 
     scroll_inertia: scroll_inertia {
         compatible = "zmk,input-processor-scroll-inertia";
-        status = "okay";
+        status = "disabled";
         #input-processor-cells = <0>;
         axis = <0>;
         layer = <6>;
@@ -118,10 +118,10 @@
     x-threshold = <1 1>;
     y-threshold = <1 1>;
     xy-threshold = <0 0>;
-    require-n-samples = <2>;
-    immediate-snap-threshold = <6>;
+    require-n-samples = <1>;
+    immediate-snap-threshold = <2>;
     lock-duration-ms = <0>;
-    lock-for-next-n-events = <2>;
+    lock-for-next-n-events = <1>;
     idle-reset-timeout-ms = <100>;
 };
 
@@ -213,7 +213,6 @@
             <&zip_xy_to_scroll_mapper>,
             <&zip_scroll_transform INPUT_TRANSFORM_X_INVERT>,
             <&zip_scroll_snap>,
-            <&scroll_inertia>,
             <&zip_mona2_scroll_scaler 1>;
     };
 
