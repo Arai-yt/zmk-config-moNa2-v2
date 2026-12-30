@@ -1,0 +1,19 @@
+description: Resets active switcher sub-layers when trackball becomes idle
+
+compatible: "zmk,input-processor-mona2-switcher-reset"
+
+include: base.yaml
+
+properties:
+  "#input-processor-cells":
+    type: int
+    const: 0
+  cmd-layer:
+    type: int
+    default: 25
+  ctrl-layer:
+    type: int
+    default: 26
+  idle-reset-ms:
+    type: int
+    default: 400

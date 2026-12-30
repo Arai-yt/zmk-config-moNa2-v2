@@ -91,6 +91,21 @@
         track-remainders;
     };
 
+    zip_mona2_media_axis_lock: zip_mona2_media_axis_lock {
+        compatible = "zmk,input-processor-mona2-axis-lock";
+        #input-processor-cells = <0>;
+        lock-threshold = <3>;
+        idle-reset-ms = <220>;
+    };
+
+    zip_mona2_switcher_reset: zip_mona2_switcher_reset {
+        compatible = "zmk,input-processor-mona2-switcher-reset";
+        #input-processor-cells = <0>;
+        cmd-layer = <25>;
+        ctrl-layer = <26>;
+        idle-reset-ms = <400>;
+    };
+
     scroll_inertia: scroll_inertia {
         compatible = "zmk,input-processor-scroll-inertia";
         status = "disabled";
@@ -133,11 +148,11 @@
     input-processors = <&zip_mona2_scaler 0 &zip_temp_layer 5 10000>; 
 
     gest_switcher_cmd {
-        input-processors = <&zip_mona2_scaler 5 &zip_mouse_gesture_switcher_cmd &zip_xy_scaler 0 1>;
+        input-processors = <&zip_mona2_scaler 5 &zip_mona2_switcher_reset &zip_mouse_gesture_switcher_cmd &zip_xy_scaler 0 1>;
     };
 
     gest_switcher_ctrl {
-        input-processors = <&zip_mona2_scaler 5 &zip_mouse_gesture_switcher_ctrl &zip_xy_scaler 0 1>;
+        input-processors = <&zip_mona2_scaler 5 &zip_mona2_switcher_reset &zip_mouse_gesture_switcher_ctrl &zip_xy_scaler 0 1>;
     };
 
     gest_win_on_l7 {
@@ -161,7 +176,7 @@
     };
 
     gest_win_on_l20 {
-        input-processors = <&zip_mona2_scaler 4 &zip_mouse_gesture_l20_win &zip_xy_scaler 0 1>;
+        input-processors = <&zip_mona2_scaler 4 &zip_mona2_media_axis_lock &zip_mouse_gesture_l20_win &zip_xy_scaler 0 1>;
     };
 
     gest_win_on_l22 {
@@ -169,7 +184,7 @@
     };
 
     gest_win_switcher {
-        input-processors = <&zip_mona2_scaler 5 &zip_mouse_gesture_switcher_win &zip_xy_scaler 0 1>;
+        input-processors = <&zip_mona2_scaler 5 &zip_mona2_switcher_reset &zip_mouse_gesture_switcher_win &zip_xy_scaler 0 1>;
     };
 
     gest_on_l7 {
@@ -193,7 +208,7 @@
     };
 
     gest_on_l20 {
-        input-processors = <&zip_mona2_scaler 4 &zip_mouse_gesture_l20 &zip_xy_scaler 0 1>;
+        input-processors = <&zip_mona2_scaler 4 &zip_mona2_media_axis_lock &zip_mouse_gesture_l20 &zip_xy_scaler 0 1>;
     };
 
     gest_on_l22 {
@@ -201,7 +216,7 @@
     };
 
     gest_switcher {
-        input-processors = <&zip_mona2_scaler 5 &zip_mouse_gesture_switcher &zip_xy_scaler 0 1>;
+        input-processors = <&zip_mona2_scaler 5 &zip_mona2_switcher_reset &zip_mouse_gesture_switcher &zip_xy_scaler 0 1>;
     };
 
     dpi_low_on_l2 {

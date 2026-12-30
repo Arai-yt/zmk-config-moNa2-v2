@@ -1,0 +1,16 @@
+description: Single-axis lock input processor that resets on trackball idle
+
+compatible: "zmk,input-processor-mona2-axis-lock"
+
+include: base.yaml
+
+properties:
+  "#input-processor-cells":
+    type: int
+    const: 0
+  lock-threshold:
+    type: int
+    default: 3
+  idle-reset-ms:
+    type: int
+    default: 220
